@@ -12,6 +12,8 @@ import csv
 
 import config
 
+import re
+
 
 def 읽기(경로):
     """CSV 파일을 읽어 사전 목록으로 돌려준다."""
@@ -36,7 +38,14 @@ def 정제(행들, 설정):
             continue
 
         try:
-            값 = int(원값)
+            if "," in 원값:
+                정수문자열 = 원값.strip()
+                if not re.fullmatch(r"[+-]?\d{1,3}(?:,\d{3})+", 정수문자열):
+                    raise ValueError
+                정수문자열 = 정수문자열.replace(",", "")
+            else:
+                정수문자열 = 원값
+            값 = int(정수문자열)
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
